@@ -6,4 +6,4 @@
 * Projection
 * Pagination
 
-I have covered these queries concepts in this project. I have added the initial demo data in the project so i can run the queries as per my ease in data.sql inside resources folder. All the queries run inside PatientTests.java inside Test folder. 
+I have covered these query concepts in this project. I have added the initial demo data in the `data.sql` file located in the `resources` folder, which allows the queries to be executed easily. All query implementations and execution examples can be found in `PatientTests.java` under the `test` folder.
