@@ -2,13 +2,20 @@ package com.springdata.hospitalManagement.entity;
 
 import com.springdata.hospitalManagement.entity.type.BloodGroupType;
 import jakarta.persistence.*;
-import lombok.ToString;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.engine.internal.Cascade;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 @Table(
         uniqueConstraints = {
                 @UniqueConstraint(name = "unique_patient_email", columnNames = {"email"})
@@ -49,4 +56,12 @@ public class Patient {
                 ", bloodGroup=" + bloodGroup +
                 '}';
     }
+
+    @OneToOne(cascade = {CascadeType.MERGE, CascadeType.PERSIST})
+    @JoinColumn(name = "primary_insurance_id") //Owning side
+    private Insurance insurance;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "patient", cascade = {CascadeType.REMOVE}, orphanRemoval = true)
+    private List<Appointment> appointment = new ArrayList<>(); //Inverse Side
 }
